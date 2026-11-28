@@ -1,177 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookLoop - Explore Books</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f6fb;
-        }
-
-        header {
-            background: #263b80;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        .container {
-            text-align: center;
-            padding: 30px 15px;
-        }
-
-        input {
-            padding: 13px;
-            width: 80%;
-            max-width: 400px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-        }
-
-        .books {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .book {
-            background: white;
-            padding: 20px;
-            width: 220px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #ccc;
-        }
-
-        .book h3 {
-            color: #263b80;
-        }
-
-        button {
-            background: #263b80;
-            color: white;
-            border: none;
-            padding: 11px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .back {
-            display: inline-block;
-            margin: 30px;
-            text-decoration: none;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browse books – BookLoop</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <header>
-        <h1>📚 BookLoop</h1>
-        <p>Explore and Discover Books</p>
-    </header>
-
-    <div class="container">
-
-        <h2>Available Books</h2>
-
-        <p>Find your favourite books here!</p>
-
-        <input
-            type="text"
-            id="search"
-            placeholder="Search your favourite book..."
-            onkeyup="searchBooks()"
-        >
-
-        <div class="books">
-
-            <div class="book">
-                <h3>Rich Dad Poor Dad</h3>
-                <p>Author: Robert Kiyosaki</p>
-                <p>Price: ₹250</p>
-                <button onclick="buyBook('Rich Dad Poor Dad')">
-                    Buy Book
-                </button>
-            </div>
-
-            <div class="book">
-                <h3>Atomic Habits</h3>
-                <p>Author: James Clear</p>
-                <p>Price: ₹300</p>
-                <button onclick="buyBook('Atomic Habits')">
-                    Buy Book
-                </button>
-            </div>
-
-            <div class="book">
-                <h3>The Alchemist</h3>
-                <p>Author: Paulo Coelho</p>
-                <p>Price: ₹200</p>
-                <button onclick="buyBook('The Alchemist')">
-                    Buy Book
-                </button>
-            </div>
-
-            <div class="book">
-                <h3>Python Programming</h3>
-                <p>Author: Python Authors</p>
-                <p>Price: ₹350</p>
-                <button onclick="buyBook('Python Programming')">
-                    Buy Book
-                </button>
-            </div>
-
-            <div class="book">
-                <h3>Data Structures</h3>
-                <p>Author: Mark Allen</p>
-                <p>Price: ₹250</p>
-                <button onclick="buyBook('Data Structures')">
-                    Buy Book
-                </button>
-            </div>
-
-            <div class="book">
-                <h3>Computer Networks</h3>
-                <p>Author: Andrew Tanenbaum</p>
-                <p>Price: ₹300</p>
-                <button onclick="buyBook('Computer Networks')">
-                    Buy Book
-                </button>
-            </div>
-
-        </div>
-
-        <a href="index.html" class="back">
-            <button>Back to Home</button>
-        </a>
-
-    </div>
-
-    <script>
-        function searchBooks() {
-            let input = document.getElementById("search")
-                .value.toLowerCase();
-
-            let books = document.querySelectorAll(".book");
-
-            books.forEach(function(book) {
-                book.style.display =
-                    book.innerText.toLowerCase().includes(input)
-                    ? "block" : "none";
-            });
-        }
-
-        function buyBook(bookName) {
-            alert("You selected: " + bookName +
-                  "\nBooking feature coming soon!");
-        }
-    </script>
-
+<header>
+  <a class="logo" href="index.html">Book<span>Loop</span></a>
+  <nav><a href="books.html">Browse books</a><a href="sell.html">Sell a book</a></nav>
+</header>
+<main>
+<h2>Browse books</h2>
+<div class="filters">
+  <input id="q" type="search" placeholder="Search by title" aria-label="Search by title">
+  <select id="cls" aria-label="Class"><option value="">All classes</option></select>
+  <select id="subj" aria-label="Subject"><option value="">All subjects</option></select>
+</div>
+<div id="list" class="grid"></div>
+</main>
+<footer>BookLoop · Free for students · No book should be sold as scrap while another student needs it.</footer>
+<script src="app.js"></script>
 </body>
 </html>
