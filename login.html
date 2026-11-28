@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login – BookLoop</title><link rel="stylesheet" href="style.css"></head><body data-page="login"><main>
+<h2>Login</h2>
+<div class="tabs"><button class="btn" id="tabL" type="button">Login</button><button class="btn" id="tabR" type="button">Register</button></div>
+<form id="authForm" style="max-width:520px">
+<label for="email">Email</label><input id="email" name="email" type="email" required>
+<label for="pw">Password</label><input id="pw" name="password" type="password" minlength="6" required>
+<div id="phoneWrap"><label for="phone">Phone number (10 digits)</label><input id="phone" name="phone" pattern="[0-9]{10}" inputmode="numeric"></div>
+<p><button class="btn" id="go" type="submit">Login</button></p></form>
+<div id="err" class="err" hidden></div>
+</main><script src="app.js"></script></body></html>
