@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell a book – BookLoop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Book<span>Loop</span></a>
+  <nav><a href="books.html">Browse books</a><a href="sell.html">Sell a book</a></nav>
+</header>
+<main>
+<h2>Sell a book</h2>
+<p class="muted">Add a few details. Your listing appears on the Browse page.</p>
+<form id="sellForm" style="max-width:520px">
+  <label for="title">Book title</label>
+  <input id="title" name="title" required>
+
+  <label for="clsin">Class / course</label>
+  <input id="clsin" name="cls" placeholder="e.g. Class 10, B.Tech" required>
+
+  <label for="subject">Subject</label>
+  <input id="subject" name="subject" required>
+
+  <label for="cond">Condition</label>
+  <select id="cond" name="cond"><option>Like new</option><option>Good</option><option>Used</option></select>
+
+  <label for="edition">Edition / year</label>
+  <input id="edition" name="edition" placeholder="e.g. 2025">
+
+  <label for="price">Price (₹)</label>
+  <input id="price" name="price" type="number" min="0" required>
+
+  <label for="place">Meetup point</label>
+  <input id="place" name="place" placeholder="e.g. School gate">
+
+  <label for="contact">WhatsApp number (10 digits)</label>
+  <input id="contact" name="contact" pattern="[0-9]{10}" inputmode="numeric">
+
+  <p><button class="btn" type="submit">List my book</button></p>
+</form>
+<div id="done" class="msg" hidden>Listed. <a href="books.html">See it on the Browse page</a>.</div>
+</main>
+<footer>BookLoop · Free for students · No book should be sold as scrap while another student needs it.</footer>
+<script src="app.js"></script>
+</body>
+</html>
