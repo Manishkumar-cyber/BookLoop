@@ -1,86 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookLoop - Home</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background: #f4f6fb;
-            text-align: center;
-        }
-
-        header {
-            background: #263b80;
-            color: white;
-            padding: 25px;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 32px;
-        }
-
-        .container {
-            padding: 60px 20px;
-        }
-
-        .container h2 {
-            color: #263b80;
-            font-size: 28px;
-        }
-
-        .container p {
-            font-size: 18px;
-        }
-
-        button {
-            background: #263b80;
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        button:hover {
-            background: #18285c;
-        }
-
-        footer {
-            background: #263b80;
-            color: white;
-            padding: 15px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BookLoop – Used books on your campus</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <header>
-        <h1>📚 BookLoop</h1>
-        <p>Buy, Sell & Exchange Books</p>
-    </header>
-
-    <div class="container">
-        <h2>Welcome to BookLoop!</h2>
-
-        <p>Give your old books a new life.</p>
-
-        <p>Discover books, buy books and exchange books easily.</p>
-
-        <a href="books.html">
-            <button>Explore Books</button>
-        </a>
-    </div>
-
-    <footer>
-        <p>© 2026 BookLoop | All Rights Reserved</p>
-    </footer>
-
+<header>
+  <a class="logo" href="index.html">Book<span>Loop</span></a>
+  <nav><a href="books.html">Browse books</a><a href="sell.html">Sell a book</a></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>Pass out. Pass on your books.</h1>
+  <p>BookLoop connects seniors who finished a class with juniors in the same school or college who need the same syllabus books, at a fair price.</p>
+  <a class="btn" href="books.html">Browse books</a>
+  <a class="btn alt" href="sell.html">Sell a book</a>
+</section>
+<h2>How it works</h2>
+<ol class="steps">
+  <li><b>Join</b><br>Pick your school, college or university.</li>
+  <li><b>List</b><br>Add class, subject, condition and price.</li>
+  <li><b>Connect</b><br>Chat with the buyer or seller.</li>
+  <li><b>Exchange</b><br>Meet at campus, pay by UPI or cash.</li>
+</ol>
+</main>
+<footer>BookLoop · Free for students · No book should be sold as scrap while another student needs it.</footer>
+<script src="app.js"></script>
 </body>
 </html>
