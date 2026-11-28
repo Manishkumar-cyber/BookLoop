@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookLoop - Explore Books</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6fb;
+}
+
+header {
+    background: #263b80;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.container {
+    padding: 25px;
+    text-align: center;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.book {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+button {
+    background: #263b80;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 BookLoop</h1>
+    <p>Buy, Sell & Exchange Books</p>
+</header>
+
+<div class="container">
+
+    <h2>Explore Books</h2>
+    <p>Find your favourite books here!</p>
+
+    <input type="text" id="search"
+    placeholder="Search books..."
+    onkeyup="searchBooks()">
+
+    <div id="bookList">
+
+        <div class="book">
+            <h3>Data Structures</h3>
+            <p>Author: Mark Allen</p>
+            <p>Price: ₹250</p>
+            <button>Buy Book</button>
+        </div>
+
+        <div class="book">
+            <h3>Computer Networks</h3>
+            <p>Author: Andrew Tanenbaum</p>
+            <p>Price: ₹300</p>
+            <button>Buy Book</button>
+        </div>
+
+        <div class="book">
+            <h3>Python Programming</h3>
+            <p>Author: Guido van Rossum</p>
+            <p>Price: ₹200</p>
+            <button>Buy Book</button>
+        </div>
+
+    </div>
+
+    <br>
+    <a href="index.html">
+        <button>Back to Home</button>
+    </a>
+
+</div>
+
+<script>
+function searchBooks() {
+    let input = document.getElementById("search")
+    .value.toLowerCase();
+
+    let books = document.querySelectorAll(".book");
+
+    books.forEach(function(book) {
+        book.style.display =
+        book.innerText.toLowerCase().includes(input)
+        ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
