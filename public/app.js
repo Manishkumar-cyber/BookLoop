@@ -57,7 +57,7 @@ function viewWelcome() {
   <div class="welcome">
     <div class="logo">📚</div>
     <h1>BookLoop</h1>
-    <p>Apne school / college ke seniors se kam daam mein books aur study material kharido, ya purana saaman becho.</p>
+    <p>Buy books and study material from your school or college seniors at a low price, or sell your old items.</p>
     <div class="chips"><span>📖 Books</span><span>🎒 Bag</span><span>👕 Clothes</span><span>🥼 Lab dress</span><span>🔬 Instruments</span><span>🍼 Bottle</span></div>
     <button class="btn white" onclick="go('auth')">Log in / Registration</button>
   </div>`;
@@ -80,9 +80,9 @@ function viewAuth(mode = 'login') {
         <label>Mobile No. *</label><input name="mobile" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number" required />
         <label>Email id *</label><input name="email" type="email" placeholder="you@example.com" required />
         <label>Password *</label><input name="password" type="password" placeholder="Min 6 characters" required />
-        <small>OTP verify required nahi hai.</small>
+        <small>No OTP verification required.</small>
       ` : `
-        <label>Mobile No. / Email id *</label><input name="identifier" placeholder="Mobile number ya email" required />
+        <label>Mobile No. / Email id *</label><input name="identifier" placeholder="Mobile number or email" required />
         <label>Password *</label><input name="password" type="password" required />
       `}
       <div id="err"></div>
@@ -117,13 +117,13 @@ async function viewSetup() {
   $app.innerHTML = `
   <div class="narrow"><div class="card">
     <h2>Select your school / college</h2>
-    <p class="mut">Sirf wahi students aapka saaman dekhenge jo aapke school/college se hain.</p>
+    <p class="mut">We will show you items from your own school or college first.</p>
     <form id="f">
       <label>School / College name *</label>
       <select name="institution_id" required>
         <option value="">-- Select --</option>
         ${state.institutions.map((i) => `<option value="${i.id}">${esc(i.name)}${i.city ? ' - ' + esc(i.city) : ''}</option>`).join('')}
-        <option value="other">➕ Mera school/college list mein nahi hai</option>
+        <option value="other">➕ My school/college is not in the list</option>
       </select>
       <div id="other" style="display:none">
         <label>School / College name</label><input name="new_name" />
@@ -163,8 +163,8 @@ function viewClass() {
   let chosen = state.user.class_name;
   $app.innerHTML = `
   <div class="narrow"><div class="card">
-    <h2>Aap kaunsi class mein ho?</h2>
-    <p class="mut">Class select karke Continue dabayein.</p>
+    <h2>Which class are you in?</h2>
+    <p class="mut">Select your class and tap Continue.</p>
     <div class="classes">${CLASSES.map((c) => `<button type="button" class="${c === chosen ? 'on' : ''}">${c}</button>`).join('')}</div>
     <button class="btn block" id="go">Continue</button>
   </div></div>`;
@@ -195,7 +195,7 @@ function itemCard(it) {
 async function viewHome() {
   const u = state.user;
   $app.innerHTML = shell('home', `
-    <h2>Namaste, ${esc(u.name.split(' ')[0])} 👋</h2>
+    <h2>Hello, ${esc(u.name.split(' ')[0])} 👋</h2>
     <p class="mut">${esc(u.institution_name || '')} • ${esc(u.class_name || '')}</p>
     <div class="toolbar">
       <input id="q" placeholder="🔍 Search book, bag, dress, instrument..." value="${esc(filters.q)}" />
@@ -213,7 +213,7 @@ async function viewHome() {
     const items = await api('/api/items?' + qs);
     document.getElementById('list').innerHTML = items.length
       ? items.map(itemCard).join('')
-      : `<div class="empty" style="grid-column:1/-1">Koi item nahi mila.<br>Dusra filter try karein ya khud <a href="#/sell">sell</a> karein.</div>`;
+      : `<div class="empty" style="grid-column:1/-1">No items found.<br>Try a different filter or <a href="#/sell">sell</a> something yourself.</div>`;
   };
   let t;
   document.getElementById('q').oninput = (e) => { filters.q = e.target.value; clearTimeout(t); t = setTimeout(load, 300); };
@@ -236,14 +236,14 @@ async function viewItem(id) {
   if (it.paid || it.is_mine) contact = await api(`/api/items/${id}/contact`).catch(() => null);
 
   const buyBox = it.is_mine
-    ? `<p class="mut">Ye aapka apna item hai.</p>`
+    ? `<p class="mut">This is your own item.</p>`
     : it.status === 'sold'
-    ? `<div class="err">Ye item sold ho chuka hai.</div>`
+    ? `<div class="err">This item has already been sold.</div>`
     : contact
     ? `<div class="card" style="background:#e9fbf5"><b>✅ Seller details</b>
         <div class="row"><span>Seller</span><b>${esc(contact.seller_name)}</b></div>
         <div class="row"><span>WhatsApp</span><b>${esc(contact.whatsapp)}</b></div>
-        <a class="btn green block" style="display:block;text-align:center;text-decoration:none;margin-top:12px" target="_blank" rel="noopener" href="${esc(contact.whatsapp_link)}">💬 WhatsApp par baat karein</a></div>`
+        <a class="btn green block" style="display:block;text-align:center;text-decoration:none;margin-top:12px" target="_blank" rel="noopener" href="${esc(contact.whatsapp_link)}">💬 Chat on WhatsApp</a></div>`
     : `<button class="btn block" id="buy">Buy</button>`;
 
   $app.innerHTML = shell('home', `
@@ -272,9 +272,9 @@ async function viewItem(id) {
     document.querySelectorAll('.steps div').forEach((d, i) => d.classList.toggle('on', i < 2));
     buy.outerHTML = `<div class="card" style="background:#f4f2ff">
         <b>Platform fee: ₹${fee}</b>
-        <p class="mut" style="margin:6px 0 12px">Ye fee dene ke baad seller ka WhatsApp number dikhega. Item ka paisa aap seller ko seedha denge.</p>
+        <p class="mut" style="margin:6px 0 12px">After paying this fee you will see the seller's WhatsApp number. You pay the seller for the item directly.</p>
         <button class="btn green block" id="payBtn">Pay ₹${fee} (UPI)</button>
-        <small>Demo mode: abhi payment gateway connected nahi hai, README dekhein.</small></div>`;
+        <small>Demo mode: no payment gateway is connected yet. See the README.</small></div>`;
     document.getElementById('payBtn').onclick = async (e) => {
       e.target.disabled = true;
       try { await api(`/api/items/${id}/pay`, { method: 'POST' }); toast('Payment successful ✅'); viewItem(id); }
@@ -289,17 +289,17 @@ function viewSell() {
   $app.innerHTML = shell('sell', `
     <div class="narrow" style="max-width:560px"><div class="card">
       <h2>Sell your item</h2>
-      <p class="mut">Upload ke baad item sabhi ko main page par dikhega.</p>
+      <p class="mut">After upload, your item will appear on the main page for everyone.</p>
       <form id="f">
         <label>Item photo *</label><input type="file" name="photo" accept="image/*" required />
         <img id="pv" class="preview" style="display:none" />
         <label>Video (optional)</label><input type="file" name="video" accept="video/*" />
         <label>Item name *</label><input name="title" placeholder="e.g. Maths NCERT Class 10" required />
         <label>Category *</label><select name="category">${m.categories.map((c) => `<option>${c}</option>`).join('')}</select>
-        <label>Class (kis class ke liye) *</label><select name="class_name">${CLASSES.map((c) => `<option ${c === state.user.class_name ? 'selected' : ''}>${c}</option>`).join('')}</select>
+        <label>Class (which class is it for) *</label><select name="class_name">${CLASSES.map((c) => `<option ${c === state.user.class_name ? 'selected' : ''}>${c}</option>`).join('')}</select>
         <label>Price (₹) *</label><input name="price" type="number" min="0" required />
         <label>Condition *</label><select name="condition">${m.conditions.map((c) => `<option>${c}</option>`).join('')}</select>
-        <label>Description</label><textarea name="description" rows="3" placeholder="Edition, year, kuch likha hua ya nahi..."></textarea>
+        <label>Description</label><textarea name="description" rows="3" placeholder="Edition, year, any markings or notes..."></textarea>
         <div id="err"></div>
         <button class="btn block" style="margin-top:18px">Upload item</button>
       </form>
@@ -315,7 +315,7 @@ function viewSell() {
       const fd = new FormData(e.target);
       if (!fd.get('video')?.size) fd.delete('video');
       await api('/api/items', { method: 'POST', body: fd });
-      toast('Item upload ho gaya ✅'); go('home');
+      toast('Item uploaded ✅'); go('home');
     } catch (ex) {
       document.getElementById('err').innerHTML = `<div class="err">${esc(ex.message)}</div>`;
       btn.disabled = false; btn.textContent = 'Upload item';
@@ -327,7 +327,7 @@ function viewSell() {
 async function viewMy() {
   const [mine, bought] = await Promise.all([api('/api/my/items'), api('/api/my/orders')]);
   $app.innerHTML = shell('my', `
-    <h2>Meri listings</h2>
+    <h2>My listings</h2>
     <div class="grid" style="margin:12px 0 26px">
       ${mine.length ? mine.map((it) => `<div class="item"><img src="${esc(it.photo)}" onclick="go('item/${it.id}')" />
         <div class="b"><h4>${esc(it.title)}</h4><div class="price">₹${it.price}</div>
@@ -335,10 +335,10 @@ async function viewMy() {
         <div style="display:flex;gap:6px;margin-top:8px">
           ${it.status === 'available' ? `<button class="btn green" style="padding:6px 10px;font-size:13px" onclick="markSold(${it.id})">Sold</button>` : ''}
           <button class="btn red" style="padding:6px 10px;font-size:13px" onclick="delItem(${it.id})">Delete</button></div></div></div>`).join('')
-        : '<div class="empty" style="grid-column:1/-1">Aapne abhi kuch sell nahi kiya.</div>'}
+        : '<div class="empty" style="grid-column:1/-1">You have not listed anything yet.</div>'}
     </div>
-    <h2>Meri purchases</h2>
-    <div class="grid" style="margin-top:12px">${bought.length ? bought.map(itemCard).join('') : '<div class="empty" style="grid-column:1/-1">Abhi koi purchase nahi.</div>'}</div>`);
+    <h2>My purchases</h2>
+    <div class="grid" style="margin-top:12px">${bought.length ? bought.map(itemCard).join('') : '<div class="empty" style="grid-column:1/-1">No purchases yet.</div>'}</div>`);
 }
 window.markSold = async (id) => { await api(`/api/items/${id}/sold`, { method: 'PATCH' }); toast('Marked as sold'); viewMy(); };
 window.delItem = async (id) => { if (confirm('Delete this item?')) { await api('/api/items/' + id, { method: 'DELETE' }); viewMy(); } };
