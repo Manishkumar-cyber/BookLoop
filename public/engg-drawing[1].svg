@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3436"/><stop offset="1" stop-color="#636e72"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#g)"/>
+<text x="200" y="165" font-size="110" text-anchor="middle">📏</text>
+<text x="200" y="255" font-size="24" font-family="Arial,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">Engineering Drawing Kit</text>
+</svg>
